@@ -91,6 +91,7 @@ export default async function ProjectInquiriesAdminPage() {
             <Link className="border-b-2 border-[#9e3925] pb-1" href="/admin/inquiries/">
               Project enquiries
             </Link>
+            <Link className="pb-1 underline-offset-4 hover:underline" href="/admin/website-support/">Website support orders</Link>
             <Link className="pb-1 underline-offset-4 hover:underline" href="/admin/audits/">
               Website audits
             </Link>

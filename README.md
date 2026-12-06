@@ -48,3 +48,24 @@ Variables without the `NEXT_PUBLIC_` prefix are server-only. Never commit `.env.
 ## Marketing campaign workspaces
 
 - [Starter Sprint Meta campaign](./marketing/starter-sprint-meta/README.md) — strategy, creative production, launch readiness, measurement, and performance trackers for Instagram and Facebook.
+
+## Monthly digital support checkout
+
+Run `npm run db:migrate:website-support`. Invoice requests and payment confirmation
+appear at `/admin/website-support/`. Follow up with invoice requesters from the
+admin queue. These invoices are handled manually.
+
+For self-serve checkout, create three active PayPal plans with one indefinite
+monthly USD billing cycle and a first charge of $249, $950, or $1,950 respectively.
+Configure the matching plan IDs, app credentials, and webhook ID. Subscribe to
+`PAYMENT.SALE.COMPLETED` at `/api/website-support/paypal-webhook/`. Use sandbox
+credentials with `PAYPAL_MODE=sandbox` and set `WEBSITE_SUPPORT_RETURN_ORIGIN` to
+the accessible test origin. Use `PAYPAL_MODE=live` only after an approval and
+payment webhook pass in sandbox. The return origin defaults to zulzidan.com.
+
+Set `META_DATASET_ID`, `META_CAPI_ACCESS_TOKEN`, and `META_GRAPH_API_VERSION` to
+enable opt-in measurement. For a sandbox test, set `META_TEST_EVENT_CODE` from
+Events Manager. Leave it empty in production. Use `utm_campaign`, `utm_content`,
+`utm_source`, and `ad_id={{ad.id}}` in ad URL parameters. Purchase is sent once
+per subscription, from the first confirmed payment. Renewals can be reviewed
+in PayPal.
